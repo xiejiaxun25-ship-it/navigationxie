@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汛の导航</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="site">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="welcome">Welcome back <span>✦</span></p>
+        <h1>汛の导航</h1>
+        <p class="bio">Hi, I’m 佳汛! 👋<br>Product Designer &amp; Digital Explorer<br>Curious mind · Creative soul · Coffee lover ☕</p>
+        <div class="pills"><span>✦ Design</span><span>💡 Inspiration</span><span>🚀 Productivity</span></div>
+      </div>
+      <div class="portrait-wrap" aria-label="个人头像装饰">
+        <div class="portrait-frame"><img id="portrait" alt="个人头像"><span class="portrait-fallback">你的头像</span></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <button id="change-portrait" class="change-portrait" type="button">更换头像</button>
+        <input id="portrait-input" type="file" accept="image/*" hidden>
+      </div>
+    </section>
+    <section class="bookmarks">
+      <div class="bookmark-head">
+        <h2><span class="bookmark-icon">◆</span> My Bookmarks</h2>
+        <div class="head-actions">
+          <label class="search"><span>⌕</span><input id="search" placeholder="Search anything..." aria-label="搜索快捷入口"></label>
+          <button id="open-dialog" class="plus" type="button" aria-label="添加网址">+</button>
+        </div>
+      </div>
+      <div id="shortcut-grid" class="shortcut-grid"></div>
+    </section>
+  </main>
+  <dialog id="site-dialog">
+    <form id="site-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NEW BOOKMARK</p><h2>添加网址</h2></div><button class="close" value="cancel" aria-label="关闭">×</button></div>
+      <label>名称<input id="site-name" required maxlength="40" placeholder="例如：Notion"></label>
+      <label>网址<input id="site-url" required placeholder="https://example.com"></label>
+      <label>Logo 地址 <small>可选</small><input id="site-logo" type="url" placeholder="https://example.com/logo.png"></label>
+      <div class="form-actions"><button class="cancel" value="cancel">取消</button><button class="save" value="default">保存</button></div>
+    </form>
+  </dialog>
+  <template id="shortcut-template"><article class="shortcut"><a class="shortcut-link" target="_blank" rel="noopener noreferrer"><span class="avatar"><img alt=""><span class="initial"></span></span><span class="shortcut-name"></span></a><button class="delete" type="button" aria-label="删除">×</button></article></template>
+  <script src="app.js" defer></script>
+</body>
+</html>
